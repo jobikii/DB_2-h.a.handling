@@ -8,7 +8,7 @@ def generate_data(doc_count, archive_count, signer_count):
         cur.execute("""
             INSERT INTO archive (archive_id, adress, public_state, ownership)
             SELECT %s + gs,
-                   (ARRAY['м. Київ','м. Львів','м. Одеса','м. Івано-Франківськ','м. Бурштин'])[1 + floor(random()*5)::int],
+                   (ARRAY['м. Київ','м. Львів','м. Одеса','м. Івано-Франківськ','м. Житомир'])[1 + floor(random()*5)::int],
                    random() < 0.7,
                    (ARRAY['державний','приватний'])[1 + floor(random()*2)::int]
             FROM generate_series(1, %s) AS gs
